@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Du Corte</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo-text">
+        <span class="brand-sub">Barbearia</span>
+        <span class="brand-name">Du Corte</span>
+    </div>
+    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Zé+Rodrigues+197+Presidente+Olegário+MG"
+       class="nav-info" target="_blank">
+       📍 Rua Zé Rodrigues, 197 – Pres. Olegário/MG
+    </a>
+</div>
+
+<!-- HERO -->
+<section class="hero fade">
+    <h1>Corte de respeito é na Barbearia Du Corte</h1>
+    <p>Atendimento profissional, cortes modernos e agendamento rápido.</p>
+    <a href="#agendamento" class="btn">Agendar agora</a>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="section fade">
+    <h2>Por que escolher a Du Corte?</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>✂️ Corte moderno</h3>
+            <p>Estilo atualizado com as tendências.</p>
+        </div>
+        <div class="card">
+            <h3>📱 Sem fila</h3>
+            <p>Agende direto pelo site ou WhatsApp.</p>
+        </div>
+        <div class="card">
+            <h3>🏆 Atendimento top</h3>
+            <p>Qualidade e atenção em cada detalhe.</p>
+        </div>
+    </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section fade">
+    <h2>Veja nossos cortes</h2>
+    <a href="https://www.instagram.com/barbeariaducorte2025" class="btn" target="_blank">
+        📸 Acessar Instagram
+    </a>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section fade">
+    <h2>O que nossos clientes dizem</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Melhor corte da cidade, atendimento top!"</p>
+            <small>– João</small>
+        </div>
+        <div class="card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Ambiente muito bom e profissional."</p>
+            <small>– Marcos</small>
+        </div>
+        <div class="card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Sempre corto aqui, recomendo demais."</p>
+            <small>– Rafael</small>
+        </div>
+    </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section class="section fade" id="agendamento">
+    <h2>Agende seu horário</h2>
+    <p style="color:#ccc; margin-bottom:32px;">Preencha o formulário e entraremos em contato para confirmar.</p>
+    <form class="form-agendamento" id="formAgendamento">
+        <div class="form-group">
+            <input type="text" id="nome" placeholder="Seu nome completo" required>
+        </div>
+        <div class="form-group">
+            <input type="tel" id="telefone" placeholder="WhatsApp (ex: 34 99999-9999)" required>
+        </div>
+        <div class="form-group">
+            <select id="servico" required>
+                <option value="" disabled selected>Selecione o serviço</option>
+                <option value="Corte de cabelo">✂️ Corte de cabelo</option>
+                <option value="Barba">🧔 Barba</option>
+                <option value="Corte + Barba">✂️🧔 Corte + Barba</option>
+                <option value="Sobrancelha">👁️ Sobrancelha</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <input type="date" id="data" required>
+        </div>
+        <div class="form-group">
+            <select id="horario" required>
+                <option value="" disabled selected>Selecione o horário</option>
+                <option>08:00</option><option>08:30</option>
+                <option>09:00</option><option>09:30</option>
+                <option>10:00</option><option>10:30</option>
+                <option>11:00</option><option>11:30</option>
+                <option>13:00</option><option>13:30</option>
+                <option>14:00</option><option>14:30</option>
+                <option>15:00</option><option>15:30</option>
+                <option>16:00</option><option>16:30</option>
+                <option>17:00</option><option>17:30</option>
+            </select>
+        </div>
+        <button type="submit" class="btn" style="width:100%; margin-top:8px; cursor:pointer; border:none;">
+            Confirmar Agendamento
+        </button>
+        <div id="msgRetorno" class="msg-retorno"></div>
+    </form>
+</section>
+
+<!-- MAPA + HORÁRIO -->
+<section class="section fade">
+    <h2>Onde nos encontrar</h2>
+    <p style="color:#ccc; font-size:clamp(0.85rem,1.8vw,1rem);">Venha nos visitar em Presidente Olegário – MG</p>
+    <div class="map-wrapper">
+        <iframe
+            src="https://www.google.com/maps?q=Rua+Zé+Rodrigues+197+Presidente+Olegário+MG&output=embed"
+            loading="lazy" allowfullscreen>
+        </iframe>
+    </div>
+    <div style="margin-top:20px;">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Rua+Zé+Rodrigues+197+Presidente+Olegário+MG"
+           class="btn" target="_blank">🗺️ Como chegar</a>
+    </div>
+    <div class="horarios">
+        <h3>Horário de funcionamento</h3>
+        <p>Segunda a Sexta: 08:00 – 18:00</p>
+        <p>Sábado: 08:00 – 14:00</p>
+        <p>Domingo: Fechado</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>📞 (34) 99641-6502</p>
+    <p>📸 @barbeariaducorte2025</p>
+    <p style="margin-top:8px; font-size:0.75rem;">© 2025 Barbearia Du Corte – Todos os direitos reservados</p>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5534996416502" class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+   <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
