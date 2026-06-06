@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Du Corte</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --grad: linear-gradient(90deg, #ff512f, #dd2476);
+    --grad-hero: linear-gradient(135deg, #5f0a87, #ff512f);
+    --bg: #0f0f0f;
+    --card-bg: #1c1c1c;
+    --text: #ffffff;
+    --muted: #aaaaaa;
+    --navbar-h: 80px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.97);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 clamp(16px, 4vw, 40px);
+    height: var(--navbar-h);
+    z-index: 1000;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-text .brand-sub {
+    font-size: clamp(9px, 1.5vw, 11px);
+    font-weight: 300;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.logo-text .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-info {
+    color: #ccc;
+    font-size: clamp(10px, 1.8vw, 14px);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55%;
+    transition: color 0.2s;
+}
+
+.nav-info:hover { color: #ff512f; }
+
+@media (max-width: 380px) {
+    .nav-info { display: none; }
+}
+
+/* ===== HERO ===== */
+.hero {
+    margin-top: var(--navbar-h);
+    background: var(--grad-hero);
+    padding: clamp(50px, 9vw, 100px) clamp(16px, 6vw, 60px);
+    text-align: center;
+    min-height: clamp(320px, 42vw, 480px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 4.5vw, 2.8rem);
+    line-height: 1.25;
+    max-width: 700px;
+}
+
+.hero p {
+    margin: 16px 0 8px;
+    color: #ddd;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    max-width: 500px;
+}
+
+/* ===== BOTÃO ===== */
+.btn {
+    display: inline-block;
+    padding: clamp(12px, 2vw, 14px) clamp(22px, 4vw, 32px);
+    margin: 18px auto 0;
+    border-radius: 30px;
+    background: var(--grad);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    transition: transform 0.25s, box-shadow 0.25s;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px rgba(221,36,118,0.4);
+}
+
+/* ===== SEÇÕES ===== */
+.section {
+    padding: clamp(40px, 8vw, 80px) clamp(16px, 6vw, 60px);
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+/* ===== CARDS ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(14px, 2.5vw, 24px);
+    justify-items: center;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: clamp(18px, 3vw, 28px);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid #2a2a2a;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #ff512f44;
+}
+
+.card h3 {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    margin-bottom: 10px;
+}
+
+.card p, .card small {
+    font-size: clamp(0.82rem, 1.6vw, 0.95rem);
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.card small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+/* ===== MAPA ===== */
+.map-wrapper {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 16px;
+    height: 320px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .map-wrapper { height: 240px; }
+}
+@media (min-width: 1024px) {
+    .map-wrapper { height: 400px; }
+}
+
+/* ===== HORÁRIOS ===== */
+.horarios {
+    margin-top: 32px;
+    color: #ccc;
+}
+
+.horarios h3 {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.horarios p {
+    font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+    line-height: 1.9;
+}
+
+/* ===== ANIMAÇÃO ===== */
+.fade {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== WHATSAPP FLOAT ===== */
+.whatsapp-float {
+    position: fixed;
+    bottom: clamp(16px, 4vw, 24px);
+    right: clamp(16px, 4vw, 24px);
+    background: #25D366;
+    color: white;
+    padding: clamp(13px, 2.5vw, 18px);
+    border-radius: 50%;
+    font-size: clamp(20px, 4vw, 26px);
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    transition: transform 0.25s;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.whatsapp-float:hover { transform: scale(1.12); }
+
+/* ===== FOOTER ===== */
+footer {
+    background: #000;
+    padding: clamp(20px, 4vw, 36px) clamp(16px, 6vw, 60px);
+    text-align: center;
+    border-top: 1px solid #1a1a1a;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+    line-height: 2;
+}
+
+/* ===== BREAKPOINTS ===== */
+
+@media (max-width: 480px) {
+    .cards { grid-template-columns: 1fr; }
+    .card { max-width: 100%; }
+    .btn { width: 100%; display: block; text-align: center; }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 2.1rem; }
+}
+
+@media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    .section { padding-left: 60px; padding-right: 60px; }
+}
+
+@media (min-width: 1440px) {
+    .section { max-width: 1300px; }
+    .hero h1 { font-size: 3rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo-text">
+        <span class="brand-sub">Barbearia</span>
+        <span class="brand-name">Du Corte</span>
+    </div>
+    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Zé+Rodrigues+197+Presidente+Olegário+MG"
+       class="nav-info" target="_blank">
+       📍 Rua Zé Rodrigues, 197 – Pres. Olegário/MG
+    </a>
+</div>
+
+<!-- HERO -->
+<section class="hero fade">
+    <h1>Corte de respeito é na Barbearia Du Corte</h1>
+    <p>Atendimento profissional, cortes modernos e agendamento rápido.</p>
+    <a href="https://wa.me/5534996416502" class="btn" target="_blank">
+        Agendar agora
+    </a>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="section fade">
+    <h2>Por que escolher a Du Corte?</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>✂️ Corte moderno</h3>
+            <p>Estilo atualizado com as tendências.</p>
+        </div>
+        <div class="card">
+            <h3>📱 Sem fila</h3>
+            <p>Agende direto no WhatsApp.</p>
+        </div>
+        <div class="card">
+            <h3>🏆 Atendimento top</h3>
+            <p>Qualidade e atenção em cada detalhe.</p>
+        </div>
+    </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="section fade">
+    <h2>Veja nossos cortes</h2>
+    <a href="https://www.instagram.com/barbeariaducorte2025" class="btn" target="_blank">
+        📸 Acessar Instagram
+    </a>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section fade">
+    <h2>O que nossos clientes dizem</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Melhor corte da cidade, atendimento top!"</p>
+            <small>– João</small>
+        </div>
+        <div class="card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Ambiente muito bom e profissional."</p>
+            <small>– Marcos</small>
+        </div>
+        <div class="card">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Sempre corto aqui, recomendo demais."</p>
+            <small>– Rafael</small>
+        </div>
+    </div>
+</section>
+
+<!-- MAPA + HORÁRIO -->
+<section class="section fade">
+    <h2>Barbearia Du Corte</h2>
+    <p style="color:#ccc; font-size:clamp(0.85rem,1.8vw,1rem);">Venha nos visitar em Presidente Olegário – MG</p>
+
+    <div class="map-wrapper">
+        <iframe
+            src="https://www.google.com/maps?q=Rua+Zé+Rodrigues+197+Presidente+Olegário+MG&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Rua+Zé+Rodrigues+197+Presidente+Olegário+MG"
+           class="btn" target="_blank">
+           🗺️ Como chegar
+        </a>
+    </div>
+
+    <div class="horarios">
+        <h3>Horário de funcionamento</h3>
+        <p>Segunda a Sexta: 08:00 – 18:00</p>
+        <p>Sábado: 08:00 – 14:00</p>
+        <p>Domingo: Fechado</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>📞 (34) 99641-6502</p>
+    <p>📸 @barbeariaducorte2025</p>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5534996416502" class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+   <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ANIMAÇÃO SCROLL -->
+<script>
+const els = document.querySelectorAll('.fade');
+
+function revealOnScroll() {
+    const trigger = window.innerHeight * 0.88;
+    els.forEach(el => {
+        if (el.getBoundingClientRect().top < trigger) {
+            el.classList.add('show');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealOnScroll, { passive: true });
+revealOnScroll();
+</script>
+
+</body>
+</html>
